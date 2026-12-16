@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1151216 投中多肉植物數位典藏圖鑑</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --card-bg: #eef2ee;
+      --text: #2c362e;
+      --muted: #667368;
+      --accent: #4c7c59;
+      --accent-soft: #e1ece4;
+      --terra: #b86f52;
+      --border: #dfe5df;
+      --shadow: 0 6px 20px rgba(44, 54, 46, 0.07);
+    }
+    body.dark-canvas {
+      --card-bg: #262e29;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #3f6a4b 0%, #588563 100%);
+      color: #fff;
+      padding: 2.5rem 1.25rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      letter-spacing: 0.04em;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+    .controls {
+      max-width: 1280px;
+      margin: -1.3rem auto 1.5rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 240px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fafaf8;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(76, 124, 89, 0.15);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .bg-toggle {
+      border-color: var(--terra);
+      color: var(--terra);
+      font-weight: 600;
+    }
+    .bg-toggle.active {
+      background: var(--terra);
+      color: #fff;
+      border-color: var(--terra);
+    }
+    .status-bar {
+      max-width: 1280px;
+      margin: 0 auto 1rem;
+      padding: 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid {
+      max-width: 1280px;
+      margin: 0 auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(44, 54, 46, 0.13);
+    }
+    .thumb {
+      background: var(--card-bg);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      transition: background 0.25s ease;
+    }
+    .thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .thumb img {
+      transform: scale(1.04);
+    }
+    .meta {
+      padding: 0.8rem 0.95rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .meta .title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .meta .sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.12rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 22, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1.5rem;
+    }
+    .lightbox.open { display: flex; }
+    .lb-box {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 920px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+    }
+    .lb-img-wrap {
+      background: var(--card-bg);
+      height: min(68vh, 560px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      position: relative;
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.88);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+    .lb-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .lb-info {
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .lb-info h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .lb-info .fname {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .lb-dl {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌵 1151216 投中多肉植物數位典藏圖鑑</h1>
+    <p>南投國中校園多肉植物 AI 去背典藏・共收錄 76 件去背透明圖檔</p>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="搜尋多肉名稱（例如：白牡丹、兔耳、朧月、組合...）" />
+    </div>
+    <div class="filters" id="filterBar"></div>
+    <button class="btn bg-toggle" id="bgToggle" title="切換賞圖底色">深色賞圖底</button>
+  </div>
+
+  <div class="status-bar">
+    <span id="countText">載入中...</span>
+    <span>點擊圖片可放大檢視與下載透明 PNG</span>
+  </div>
+
+  <main class="grid" id="gallery"></main>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lb-box">
+      <div class="lb-img-wrap">
+        <button class="lb-close" id="lbClose" aria-label="關閉">✕</button>
+        <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一張">‹</button>
+        <img id="lbImg" src="" alt="" />
+        <button class="lb-nav lb-next" id="lbNext" aria-label="下一張">›</button>
+      </div>
+      <div class="lb-info">
+        <div>
+          <h2 id="lbTitle"></h2>
+          <div class="fname" id="lbFile"></div>
+        </div>
+        <a class="lb-dl" id="lbDownload" href="" download>下載透明 PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    1151216 投中多肉植物數位典藏 ・ AI 去背與品種建檔
+  </footer>
+
+  <script>
+    const ITEMS = [{"id": 1, "file": "1151216投中不死鳥.png", "name": "不死鳥", "label": "不死鳥", "category": "伽藍菜／兔耳"}, {"id": 2, "file": "1151216投中乙女心.png", "name": "乙女心", "label": "乙女心", "category": "景天／青鎖龍"}, {"id": 3, "file": "1151216投中初戀_01.png", "name": "初戀", "label": "初戀_01", "category": "石蓮／厚葉草"}, {"id": 4, "file": "1151216投中初戀_02.png", "name": "初戀", "label": "初戀_02", "category": "石蓮／厚葉草"}, {"id": 5, "file": "1151216投中加州夕陽_01.png", "name": "加州夕陽", "label": "加州夕陽_01", "category": "石蓮／厚葉草"}, {"id": 6, "file": "1151216投中加州夕陽_02.png", "name": "加州夕陽", "label": "加州夕陽_02", "category": "石蓮／厚葉草"}, {"id": 7, "file": "1151216投中吉娃蓮.png", "name": "吉娃蓮", "label": "吉娃蓮", "category": "石蓮／厚葉草"}, {"id": 8, "file": "1151216投中唐印.png", "name": "唐印", "label": "唐印", "category": "伽藍菜／兔耳"}, {"id": 9, "file": "1151216投中唐印與白牡丹.png", "name": "唐印與白牡丹", "label": "唐印與白牡丹", "category": "組合盆栽"}, {"id": 10, "file": "1151216投中圓葉蓮花掌.png", "name": "圓葉蓮花掌", "label": "圓葉蓮花掌", "category": "景天／青鎖龍"}, {"id": 11, "file": "1151216投中多肉組合盆栽_01.png", "name": "多肉組合盆栽", "label": "多肉組合盆栽_01", "category": "組合盆栽"}, {"id": 12, "file": "1151216投中多肉組合盆栽_02.png", "name": "多肉組合盆栽", "label": "多肉組合盆栽_02", "category": "組合盆栽"}, {"id": 13, "file": "1151216投中多肉組合盆栽_03.png", "name": "多肉組合盆栽", "label": "多肉組合盆栽_03", "category": "組合盆栽"}, {"id": 14, "file": "1151216投中多肉組合盆栽_04.png", "name": "多肉組合盆栽", "label": "多肉組合盆栽_04", "category": "組合盆栽"}, {"id": 15, "file": "1151216投中大和錦.png", "name": "大和錦", "label": "大和錦", "category": "石蓮／厚葉草"}, {"id": 16, "file": "1151216投中女雛.png", "name": "女雛", "label": "女雛", "category": "石蓮／厚葉草"}, {"id": 17, "file": "1151216投中姬朧月_01.png", "name": "姬朧月", "label": "姬朧月_01", "category": "石蓮／厚葉草"}, {"id": 18, "file": "1151216投中姬朧月_02.png", "name": "姬朧月", "label": "姬朧月_02", "category": "石蓮／厚葉草"}, {"id": 19, "file": "1151216投中姬朧月_03.png", "name": "姬朧月", "label": "姬朧月_03", "category": "石蓮／厚葉草"}, {"id": 20, "file": "1151216投中姬朧月_04.png", "name": "姬朧月", "label": "姬朧月_04", "category": "石蓮／厚葉草"}, {"id": 21, "file": "1151216投中巧克力兔耳.png", "name": "巧克力兔耳", "label": "巧克力兔耳", "category": "伽藍菜／兔耳"}, {"id": 22, "file": "1151216投中愛之蔓.png", "name": "愛之蔓", "label": "愛之蔓", "category": "蔓性／仙人掌／空鳳"}, {"id": 23, "file": "1151216投中捲絹.png", "name": "捲絹", "label": "捲絹", "category": "石蓮／厚葉草"}, {"id": 24, "file": "1151216投中星美人_01.png", "name": "星美人", "label": "星美人_01", "category": "石蓮／厚葉草"}, {"id": 25, "file": "1151216投中星美人_02.png", "name": "星美人", "label": "星美人_02", "category": "石蓮／厚葉草"}, {"id": 26, "file": "1151216投中月兔耳_01.png", "name": "月兔耳", "label": "月兔耳_01", "category": "伽藍菜／兔耳"}, {"id": 27, "file": "1151216投中月兔耳_02.png", "name": "月兔耳", "label": "月兔耳_02", "category": "伽藍菜／兔耳"}, {"id": 28, "file": "1151216投中朧月_01.png", "name": "朧月", "label": "朧月_01", "category": "石蓮／厚葉草"}, {"id": 29, "file": "1151216投中朧月_02.png", "name": "朧月", "label": "朧月_02", "category": "石蓮／厚葉草"}, {"id": 30, "file": "1151216投中朧月_03.png", "name": "朧月", "label": "朧月_03", "category": "石蓮／厚葉草"}, {"id": 31, "file": "1151216投中朧月與加州夕陽.png", "name": "朧月與加州夕陽", "label": "朧月與加州夕陽", "category": "組合盆栽"}, {"id": 32, "file": "1151216投中柱狀仙人掌.png", "name": "柱狀仙人掌", "label": "柱狀仙人掌", "category": "蔓性／仙人掌／空鳳"}, {"id": 33, "file": "1151216投中桃之卵.png", "name": "桃之卵", "label": "桃之卵", "category": "石蓮／厚葉草"}, {"id": 34, "file": "1151216投中桃之卵與黑兔耳.png", "name": "桃之卵與黑兔耳", "label": "桃之卵與黑兔耳", "category": "組合盆栽"}, {"id": 35, "file": "1151216投中毛姬星美人.png", "name": "毛姬星美人", "label": "毛姬星美人", "category": "景天／青鎖龍"}, {"id": 36, "file": "1151216投中火祭.png", "name": "火祭", "label": "火祭", "category": "景天／青鎖龍"}, {"id": 37, "file": "1151216投中玉蝶_01.png", "name": "玉蝶", "label": "玉蝶_01", "category": "石蓮／厚葉草"}, {"id": 38, "file": "1151216投中玉蝶_02.png", "name": "玉蝶", "label": "玉蝶_02", "category": "石蓮／厚葉草"}, {"id": 39, "file": "1151216投中白牡丹_01.png", "name": "白牡丹", "label": "白牡丹_01", "category": "石蓮／厚葉草"}, {"id": 40, "file": "1151216投中白牡丹_02.png", "name": "白牡丹", "label": "白牡丹_02", "category": "石蓮／厚葉草"}, {"id": 41, "file": "1151216投中白牡丹_03.png", "name": "白牡丹", "label": "白牡丹_03", "category": "石蓮／厚葉草"}, {"id": 42, "file": "1151216投中白牡丹_04.png", "name": "白牡丹", "label": "白牡丹_04", "category": "石蓮／厚葉草"}, {"id": 43, "file": "1151216投中白牡丹_05.png", "name": "白牡丹", "label": "白牡丹_05", "category": "石蓮／厚葉草"}, {"id": 44, "file": "1151216投中白牡丹與唐印.png", "name": "白牡丹與唐印", "label": "白牡丹與唐印", "category": "組合盆栽"}, {"id": 45, "file": "1151216投中百萬心.png", "name": "百萬心", "label": "百萬心", "category": "蔓性／仙人掌／空鳳"}, {"id": 46, "file": "1151216投中秋麗_01.png", "name": "秋麗", "label": "秋麗_01", "category": "石蓮／厚葉草"}, {"id": 47, "file": "1151216投中秋麗_02.png", "name": "秋麗", "label": "秋麗_02", "category": "石蓮／厚葉草"}, {"id": 48, "file": "1151216投中秋麗_03.png", "name": "秋麗", "label": "秋麗_03", "category": "石蓮／厚葉草"}, {"id": 49, "file": "1151216投中秋麗_04.png", "name": "秋麗", "label": "秋麗_04", "category": "石蓮／厚葉草"}, {"id": 50, "file": "1151216投中空氣鳳梨.png", "name": "空氣鳳梨", "label": "空氣鳳梨", "category": "蔓性／仙人掌／空鳳"}, {"id": 51, "file": "1151216投中紅化妝與多肉組合.png", "name": "紅化妝與多肉組合", "label": "紅化妝與多肉組合", "category": "組合盆栽"}, {"id": 52, "file": "1151216投中紅稚兒_01.png", "name": "紅稚兒", "label": "紅稚兒_01", "category": "景天／青鎖龍"}, {"id": 53, "file": "1151216投中紅稚兒_02.png", "name": "紅稚兒", "label": "紅稚兒_02", "category": "景天／青鎖龍"}, {"id": 54, "file": "1151216投中紅稚兒_03.png", "name": "紅稚兒", "label": "紅稚兒_03", "category": "景天／青鎖龍"}, {"id": 55, "file": "1151216投中紅邊石蓮.png", "name": "紅邊石蓮", "label": "紅邊石蓮", "category": "石蓮／厚葉草"}, {"id": 56, "file": "1151216投中紫珍珠_01.png", "name": "紫珍珠", "label": "紫珍珠_01", "category": "石蓮／厚葉草"}, {"id": 57, "file": "1151216投中紫珍珠_02.png", "name": "紫珍珠", "label": "紫珍珠_02", "category": "石蓮／厚葉草"}, {"id": 58, "file": "1151216投中花月夜.png", "name": "花月夜", "label": "花月夜", "category": "石蓮／厚葉草"}, {"id": 59, "file": "1151216投中藍石蓮_01.png", "name": "藍石蓮", "label": "藍石蓮_01", "category": "石蓮／厚葉草"}, {"id": 60, "file": "1151216投中藍石蓮_02.png", "name": "藍石蓮", "label": "藍石蓮_02", "category": "石蓮／厚葉草"}, {"id": 61, "file": "1151216投中藍石蓮_03.png", "name": "藍石蓮", "label": "藍石蓮_03", "category": "石蓮／厚葉草"}, {"id": 62, "file": "1151216投中藍石蓮_04.png", "name": "藍石蓮", "label": "藍石蓮_04", "category": "石蓮／厚葉草"}, {"id": 63, "file": "1151216投中藍石蓮與加州夕陽_01.png", "name": "藍石蓮與加州夕陽", "label": "藍石蓮與加州夕陽_01", "category": "組合盆栽"}, {"id": 64, "file": "1151216投中藍石蓮與加州夕陽_02.png", "name": "藍石蓮與加州夕陽", "label": "藍石蓮與加州夕陽_02", "category": "組合盆栽"}, {"id": 65, "file": "1151216投中虎紋伽藍菜_01.png", "name": "虎紋伽藍菜", "label": "虎紋伽藍菜_01", "category": "伽藍菜／兔耳"}, {"id": 66, "file": "1151216投中虎紋伽藍菜_02.png", "name": "虎紋伽藍菜", "label": "虎紋伽藍菜_02", "category": "伽藍菜／兔耳"}, {"id": 67, "file": "1151216投中銀之太鼓.png", "name": "銀之太鼓", "label": "銀之太鼓", "category": "景天／青鎖龍"}, {"id": 68, "file": "1151216投中銀明色.png", "name": "銀明色", "label": "銀明色", "category": "石蓮／厚葉草"}, {"id": 69, "file": "1151216投中銘月_01.png", "name": "銘月", "label": "銘月_01", "category": "景天／青鎖龍"}, {"id": 70, "file": "1151216投中銘月_02.png", "name": "銘月", "label": "銘月_02", "category": "景天／青鎖龍"}, {"id": 71, "file": "1151216投中銘月_03.png", "name": "銘月", "label": "銘月_03", "category": "景天／青鎖龍"}, {"id": 72, "file": "1151216投中黃麗.png", "name": "黃麗", "label": "黃麗", "category": "景天／青鎖龍"}, {"id": 73, "file": "1151216投中黑兔耳_01.png", "name": "黑兔耳", "label": "黑兔耳_01", "category": "伽藍菜／兔耳"}, {"id": 74, "file": "1151216投中黑兔耳_02.png", "name": "黑兔耳", "label": "黑兔耳_02", "category": "伽藍菜／兔耳"}, {"id": 75, "file": "1151216投中黑兔耳_03.png", "name": "黑兔耳", "label": "黑兔耳_03", "category": "伽藍菜／兔耳"}, {"id": 76, "file": "1151216投中黑兔耳_04.png", "name": "黑兔耳", "label": "黑兔耳_04", "category": "伽藍菜／兔耳"}];
+    const categories = ['全部', '石蓮／厚葉草', '伽藍菜／兔耳', '景天／青鎖龍', '蔓性／仙人掌／空鳳', '組合盆栽'];
+    let activeCat = '全部';
+    let filtered = [...ITEMS];
+    let currentIdx = 0;
+
+    const filterBar = document.getElementById('filterBar');
+    const gallery = document.getElementById('gallery');
+    const searchInput = document.getElementById('searchInput');
+    const countText = document.getElementById('countText');
+    const bgToggle = document.getElementById('bgToggle');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbFile = document.getElementById('lbFile');
+    const lbDownload = document.getElementById('lbDownload');
+
+    function imgSrc(file) {
+      return '修正1/' + encodeURIComponent(file);
+    }
+
+    function renderFilters() {
+      filterBar.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'btn' + (cat === activeCat ? ' active' : '');
+        const cnt = cat === '全部' ? ITEMS.length : ITEMS.filter(x => x.category === cat).length;
+        btn.textContent = `${cat} (${cnt})`;
+        btn.onclick = () => {
+          activeCat = cat;
+          renderFilters();
+          applyFilter();
+        };
+        filterBar.appendChild(btn);
+      });
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      filtered = ITEMS.filter(item => {
+        const matchCat = activeCat === '全部' || item.category === activeCat;
+        const matchQ = !q || item.label.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      renderGallery();
+    }
+
+    function renderGallery() {
+      countText.textContent = `顯示 ${filtered.length} / ${ITEMS.length} 件多肉植物`;
+      gallery.innerHTML = '';
+      filtered.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.onclick = () => openLightbox(idx);
+        card.innerHTML = `
+          <div class="thumb">
+            <img loading="lazy" src="${imgSrc(item.file)}" alt="${item.label}" />
+          </div>
+          <div class="meta">
+            <div class="title">${item.label}</div>
+            <div class="sub">
+              <span class="tag">${item.category}</span>
+              <span>#${String(item.id).padStart(2, '0')}</span>
+            </div>
+          </div>
+        `;
+        gallery.appendChild(card);
+      });
+    }
+
+    function openLightbox(idx) {
+      currentIdx = idx;
+      const item = filtered[currentIdx];
+      const src = imgSrc(item.file);
+      lbImg.src = src;
+      lbImg.alt = item.label;
+      lbTitle.textContent = `${item.label}（${item.category}）`;
+      lbFile.textContent = item.file;
+      lbDownload.href = src;
+      lbDownload.setAttribute('download', item.file);
+      lightbox.classList.add('open');
+    }
+
+    function stepLightbox(delta) {
+      if (!filtered.length) return;
+      currentIdx = (currentIdx + delta + filtered.length) % filtered.length;
+      openLightbox(currentIdx);
+    }
+
+    document.getElementById('lbClose').onclick = () => lightbox.classList.remove('open');
+    document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); stepLightbox(-1); };
+    document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); stepLightbox(1); };
+    lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); };
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    bgToggle.onclick = () => {
+      document.body.classList.toggle('dark-canvas');
+      bgToggle.classList.toggle('active');
+      bgToggle.textContent = document.body.classList.contains('dark-canvas') ? '淺色賞圖底' : '深色賞圖底';
+    };
+
+    searchInput.addEventListener('input', applyFilter);
+
+    renderFilters();
+    renderGallery();
+  </script>
+</body>
+</html>
