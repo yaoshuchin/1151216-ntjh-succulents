@@ -47,7 +47,7 @@
     header {
       background: linear-gradient(135deg, #376244 0%, #528360 100%);
       color: #fff;
-      padding: 1.8rem 1.25rem 2.2rem;
+      padding: 1.6rem 1.25rem 2.3rem;
       text-align: center;
       box-shadow: 0 4px 18px rgba(0,0,0,0.14);
     }
@@ -60,10 +60,42 @@
       letter-spacing: 0.05em;
     }
     header p {
-      margin: 0;
+      margin: 0 0 1rem;
       opacity: 0.92;
       font-size: 0.95rem;
     }
+    .nav-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      background: rgba(0,0,0,0.18);
+      padding: 0.4rem;
+      border-radius: 999px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.88);
+      padding: 0.48rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #2f5d3e;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
     .toolbar {
       max-width: 1320px;
       margin: -1.35rem auto 1.25rem;
@@ -83,9 +115,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .search-box {
-      flex: 1 1 240px;
-    }
+    .search-box { flex: 1 1 240px; }
     .search-box input {
       width: 100%;
       padding: 0.55rem 0.9rem;
@@ -125,25 +155,11 @@
       align-items: center;
       gap: 0.3rem;
     }
-    .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .btn-action {
-      border-color: var(--terra);
-      color: var(--terra);
-      font-weight: 600;
-    }
-    .btn-action.active {
-      background: var(--terra);
-      color: #fff;
-      border-color: var(--terra);
-    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-action { border-color: var(--terra); color: var(--terra); font-weight: 600; }
+    .btn-action.active { background: var(--terra); color: #fff; border-color: var(--terra); }
+
     .status-bar {
       max-width: 1320px;
       margin: 0 auto 0.9rem;
@@ -169,13 +185,11 @@
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease;
       display: flex;
       flex-direction: column;
     }
-    .card:hover {
-      transform: translateY(-4px);
-    }
+    .card:hover { transform: translateY(-4px); }
     .thumb {
       background: var(--card-bg);
       aspect-ratio: 4 / 3;
@@ -192,9 +206,7 @@
       object-fit: contain;
       transition: transform 0.25s ease;
     }
-    .card:hover .thumb img {
-      transform: scale(1.05);
-    }
+    .card:hover .thumb img { transform: scale(1.05); }
     .zoom-hint {
       position: absolute;
       right: 10px;
@@ -221,10 +233,7 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .meta .title {
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
+    .meta .title { font-weight: 700; font-size: 1.05rem; }
     .tag {
       background: var(--accent-soft);
       color: var(--accent);
@@ -234,17 +243,8 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin: 0;
-      flex: 1;
-    }
-    .orig-ref {
-      font-size: 0.74rem;
-      color: var(--muted);
-      opacity: 0.82;
-    }
+    .desc { font-size: 0.86rem; color: var(--muted); margin: 0; flex: 1; }
+    .orig-ref { font-size: 0.74rem; color: var(--muted); opacity: 0.82; }
     .card-actions {
       display: flex;
       justify-content: space-between;
@@ -266,10 +266,96 @@
       gap: 0.3rem;
       transition: all 0.18s;
     }
-    .speak-btn:hover, .speak-btn.speaking {
-      background: var(--accent);
-      color: #fff;
+    .speak-btn:hover, .speak-btn.speaking { background: var(--accent); color: #fff; }
+
+    /* QR & Music Panels */
+    .panel-container {
+      max-width: 1080px;
+      margin: -1.35rem auto 3rem;
+      padding: 0 1.25rem;
     }
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 1.6rem;
+    }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+    }
+    .qr-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .qr-box img {
+      width: 210px;
+      height: 210px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .url-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.84rem;
+      word-break: break-all;
+      width: 100%;
+    }
+    .music-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .music-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1.2rem;
+    }
+    .track-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .track-item:hover { border-color: var(--accent); }
+    .track-item.playing {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -302,11 +388,7 @@
       padding: 1.25rem;
       position: relative;
     }
-    .lb-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .lb-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .lb-nav {
       position: absolute;
       top: 50%;
@@ -341,31 +423,11 @@
       font-size: 0.85rem;
       cursor: pointer;
     }
-    .lb-icon-btn.active {
-      background: var(--terra);
-    }
-    .lb-info {
-      padding: 1.1rem 1.4rem 1.3rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .lb-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .lb-header h2 {
-      margin: 0;
-      font-size: 1.3rem;
-    }
-    .lb-desc {
-      margin: 0;
-      font-size: 0.98rem;
-      color: var(--text);
-    }
+    .lb-icon-btn.active { background: var(--terra); }
+    .lb-info { padding: 1.1rem 1.4rem 1.3rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .lb-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .lb-header h2 { margin: 0; font-size: 1.3rem; }
+    .lb-desc { margin: 0; font-size: 0.98rem; color: var(--text); }
     .lb-controls {
       display: flex;
       flex-wrap: wrap;
@@ -384,49 +446,103 @@
       font-size: 0.85rem;
       font-weight: 600;
     }
-    footer {
-      text-align: center;
-      padding: 1.5rem 1rem 2.5rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    footer { text-align: center; padding: 1.5rem 1rem 2.5rem; color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body class="font-md">
   <header>
     <h1>🌵 投中多肉植物</h1>
     <p>南投國中校園多肉植物數位典藏 ・ 共收錄 66 件去背圖鑑與語音導覽</p>
+    <nav class="nav-tabs" aria-label="功能分頁">
+      <button class="tab-btn active" data-tab="galleryTab">🌵 多肉圖鑑</button>
+      <button class="tab-btn" data-tab="qrTab">📱 QR 分享</button>
+      <button class="tab-btn" data-tab="musicTab">🎵 幾首水晶音樂</button>
+    </nav>
   </header>
 
-  <section class="toolbar">
-    <div class="toolbar-row">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="搜尋多肉名稱、說明或原始檔名..." />
+  <!-- 分頁 1：多肉圖鑑 -->
+  <div id="galleryTab" class="tab-panel active">
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="搜尋多肉名稱、說明或原始檔名..." />
+        </div>
+        <div class="btn-group">
+          <span class="btn-label">字型</span>
+          <button class="btn font-btn active" data-size="font-md">中</button>
+          <button class="btn font-btn" data-size="font-lg">大</button>
+          <button class="btn font-btn" data-size="font-xl">特大</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-action" id="themeBtn">🌙 夜間模式</button>
+          <button class="btn btn-action" id="autoPlayBtn">▶ 自動播放</button>
+          <button class="btn btn-action" id="fullscreenBtn">⛶ 全螢幕</button>
+        </div>
       </div>
-      <div class="btn-group">
-        <span class="btn-label">字型</span>
-        <button class="btn font-btn active" data-size="font-md">中</button>
-        <button class="btn font-btn" data-size="font-lg">大</button>
-        <button class="btn font-btn" data-size="font-xl">特大</button>
+      <div class="toolbar-row">
+        <div class="btn-group" id="filterBar"></div>
       </div>
-      <div class="btn-group">
-        <button class="btn btn-action" id="themeBtn">🌙 夜間模式</button>
-        <button class="btn btn-action" id="autoPlayBtn">▶ 自動播放</button>
-        <button class="btn btn-action" id="fullscreenBtn">⛶ 全螢幕</button>
-      </div>
-    </div>
-    <div class="toolbar-row">
-      <div class="btn-group" id="filterBar"></div>
-    </div>
-  </section>
+    </section>
 
-  <div class="status-bar">
-    <span id="countText">載入中...</span>
-    <span id="autoStatus">點擊照片可放大檢視・支援語音朗讀、自動輪播與原圖對照</span>
+    <div class="status-bar">
+      <span id="countText">載入中...</span>
+      <span id="autoStatus">點擊照片可放大檢視・支援語音朗讀、自動輪播與原圖對照</span>
+    </div>
+
+    <main class="grid" id="gallery"></main>
   </div>
 
-  <main class="grid" id="gallery"></main>
+  <!-- 分頁 2：QR 分享 -->
+  <div id="qrTab" class="tab-panel">
+    <div class="panel-container">
+      <div class="panel-card">
+        <h2 style="margin-top:0">📱 掃描 QR Code 瀏覽「投中多肉植物」</h2>
+        <p style="color:var(--muted);margin-top:0">提供縮網址主要 QR 碼與 GitHub Pages 直連備援 QR 碼，方便課堂投影與手機掃描分享。</p>
+        <div class="qr-grid">
+          <div class="qr-box">
+            <span class="tag">主要入口・縮網址 QR</span>
+            <img src="data:image/png;base64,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" alt="縮網址 QR Code" />
+            <div class="url-pill" id="shortUrlText">https://tinyurl.com/25zxcrk9</div>
+            <button class="btn active" onclick="copyText('https://tinyurl.com/25zxcrk9', this)">📋 複製縮網址</button>
+          </div>
+          <div class="qr-box">
+            <span class="tag">備援入口・GitHub Pages 直連 QR</span>
+            <img src="data:image/png;base64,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" alt="備援 QR Code" />
+            <div class="url-pill" id="mainUrlText">https://yaoshuchin.github.io/1151216-ntjh-succulents/</div>
+            <button class="btn active" onclick="copyText('https://yaoshuchin.github.io/1151216-ntjh-succulents/', this)">📋 複製備援網址</button>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.88rem;color:var(--muted)">
+          儲存庫備援：<a href="https://github.com/yaoshuchin/1151216-ntjh-succulents" target="_blank" style="color:var(--accent)">https://github.com/yaoshuchin/1151216-ntjh-succulents</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- 分頁 3：幾首水晶音樂 -->
+  <div id="musicTab" class="tab-panel">
+    <div class="panel-container">
+      <div class="panel-card">
+        <div class="music-header">
+          <div>
+            <h2 style="margin:0 0 0.25rem">🎵 幾首水晶音樂（純前端八音盒）</h2>
+            <div id="musicNow" style="color:var(--muted);font-size:0.9rem">尚未播放・點擊下方任一曲目或按播放鍵開始</div>
+          </div>
+          <div class="music-controls">
+            <button class="btn active" id="mPlayBtn">▶ 播放</button>
+            <button class="btn btn-action" id="mMuteBtn">🔊 靜音切換</button>
+            <button class="btn" id="mNextBtn">⏭ 換音樂</button>
+            <label style="font-size:0.85rem;color:var(--muted);display:flex;align-items:center;gap:0.35rem">
+              音量 <input type="range" id="mVol" min="0" max="100" value="55" style="width:90px" />
+            </label>
+          </div>
+        </div>
+        <div class="track-list" id="trackList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 燈箱 -->
   <div class="lightbox" id="lightbox">
     <div class="lb-box">
       <div class="lb-img-wrap">
@@ -463,6 +579,7 @@
 
   <script>
     const ITEMS = [{"id": 1, "file": "1151216投中不死鳥.png", "original": "PXL_20261216_041652891.jpg", "name": "不死鳥", "label": "不死鳥", "category": "伽藍菜／兔耳", "desc": "伽藍菜屬奇特品種，圓筒狀帶虎斑紋的葉片頂端會長出成排不定芽，落地即能生根繁殖。生命力極強，耐旱又耐曬。"}, {"id": 2, "file": "1151216投中乙女心.png", "original": "PXL_20261216_041817088.jpg", "name": "乙女心", "label": "乙女心", "category": "景天／青鎖龍", "desc": "景天屬迷你群生多肉，圓柱狀胖葉聚生於細長枝條頂端，日照充足時葉尖染上粉嫩紅暈，宛如害羞的少女臉龐十分討喜。"}, {"id": 3, "file": "1151216投中初戀_01.png", "original": "PXL_20261216_041623436.jpg", "name": "初戀", "label": "初戀_01", "category": "石蓮／厚葉草", "desc": "石蓮花屬浪漫品種，灰藍帶粉紫色的寬尖葉片在日照與溫差下會呈現夢幻粉紅。葉片較薄需留意水分管理，通風良好最易上色。"}, {"id": 4, "file": "1151216投中加州夕陽_02.png", "original": "PXL_20261216_041558199.jpg", "name": "加州夕陽", "label": "加州夕陽_02", "category": "石蓮／厚葉草", "desc": "景天科雜交品種，厚實尖葉呈黃綠至橘紅色漸層，陽光越充足越像夕陽般金紅燦爛。強健耐曬，非常適合校園陽台露養。"}, {"id": 5, "file": "1151216投中吉娃蓮.png", "original": "PXL_20261216_041457386.jpg", "name": "吉娃蓮", "label": "吉娃蓮", "category": "石蓮／厚葉草", "desc": "石蓮花屬人氣品種，翠綠肥厚的蓮座葉尖帶有鮮明紅點，宛如精巧水滴。喜陽光充足且溫差大的環境，澆水避免積於葉心。"}, {"id": 6, "file": "1151216投中唐印.png", "original": "PXL_20261216_041635854.jpg", "name": "唐印", "label": "唐印", "category": "伽藍菜／兔耳", "desc": "伽藍菜屬大型多肉，扇形寬圓大葉呈綠底紅邊並覆有白粉，秋冬日照下整片葉子可轉為火紅，遠看宛如綻放的紅色扇子。"}, {"id": 7, "file": "1151216投中唐印與白牡丹.png", "original": "PXL_20261216_041827698.jpg", "name": "唐印與白牡丹", "label": "唐印與白牡丹", "category": "組合盆栽", "desc": "黑圓盆內以金黃紅邊的大葉唐印為視覺主角，前方點綴小巧可愛的白牡丹幼苗，展現大葉與蓮座和諧共生的園藝之美。"}, {"id": 8, "file": "1151216投中圓葉蓮花掌.png", "original": "PXL_20261216_041622253.jpg", "name": "圓葉蓮花掌", "label": "圓葉蓮花掌", "category": "景天／青鎖龍", "desc": "景天科蓮花掌屬，翠綠圓潤的肉質葉片層層聚攏，底葉常呈淡黃色。喜歡溫暖乾爽的環境與充足陽光，夏季高溫會略為休眠。"}, {"id": 9, "file": "1151216投中多肉組合盆栽_01.png", "original": "PXL_20261216_041449588.jpg", "name": "多肉組合盆栽", "label": "多肉組合盆栽_01", "category": "組合盆栽", "desc": "精選多款景天科與伽藍菜屬多肉整齊排列於方盆與鐵架中，展現紅、綠、藍、紫交織的校園多肉花園，兼具教學觀察與綠美化價值。"}, {"id": 10, "file": "1151216投中多肉組合盆栽_02.png", "original": "PXL_20261216_041552773.jpg", "name": "多肉組合盆栽", "label": "多肉組合盆栽_02", "category": "組合盆栽", "desc": "精選多款景天科與伽藍菜屬多肉整齊排列於方盆與鐵架中，展現紅、綠、藍、紫交織的校園多肉花園，兼具教學觀察與綠美化價值。"}, {"id": 11, "file": "1151216投中多肉組合盆栽_03.png", "original": "PXL_20261216_041615046.jpg", "name": "多肉組合盆栽", "label": "多肉組合盆栽_03", "category": "組合盆栽", "desc": "精選多款景天科與伽藍菜屬多肉整齊排列於方盆與鐵架中，展現紅、綠、藍、紫交織的校園多肉花園，兼具教學觀察與綠美化價值。"}, {"id": 12, "file": "1151216投中多肉組合盆栽_04.png", "original": "PXL_20261216_041748834.jpg", "name": "多肉組合盆栽", "label": "多肉組合盆栽_04", "category": "組合盆栽", "desc": "精選多款景天科與伽藍菜屬多肉整齊排列於方盆與鐵架中，展現紅、綠、藍、紫交織的校園多肉花園，兼具教學觀察與綠美化價值。"}, {"id": 13, "file": "1151216投中大和錦.png", "original": "PXL_20261216_041657022.jpg", "name": "大和錦", "label": "大和錦", "category": "石蓮／厚葉草", "desc": "石蓮花屬獨特品種，厚實三角形尖葉呈紅褐與墨綠交錯的斑紋，排列緊湊剛毅。生長緩慢喜疏水介質，忌過度澆水。"}, {"id": 14, "file": "1151216投中女雛.png", "original": "PXL_20261216_041518271.jpg", "name": "女雛", "label": "女雛", "category": "石蓮／厚葉草", "desc": "石蓮花屬小型多肉，緊湊翠綠的蓮座葉緣帶有細緻紅邊，容易長出側芽形成群生小花束。喜日照與乾濕分明的澆水節奏。"}, {"id": 15, "file": "1151216投中姬朧月_01.png", "original": "PXL_20261216_041513663.jpg", "name": "姬朧月", "label": "姬朧月_01", "category": "石蓮／厚葉草", "desc": "風車草屬迷你蓮座多肉，紅褐至紫銅色的厚葉緊密排列，陽光越強色澤越艷麗。極易分支成叢生老樁，繁殖力十分驚人。"}, {"id": 16, "file": "1151216投中姬朧月_02.png", "original": "PXL_20261216_041555547.jpg", "name": "姬朧月", "label": "姬朧月_02", "category": "石蓮／厚葉草", "desc": "風車草屬迷你蓮座多肉，紅褐至紫銅色的厚葉緊密排列，陽光越強色澤越艷麗。極易分支成叢生老樁，繁殖力十分驚人。"}, {"id": 17, "file": "1151216投中姬朧月_03.png", "original": "PXL_20261216_041733663.jpg", "name": "姬朧月", "label": "姬朧月_03", "category": "石蓮／厚葉草", "desc": "風車草屬迷你蓮座多肉，紅褐至紫銅色的厚葉緊密排列，陽光越強色澤越艷麗。極易分支成叢生老樁，繁殖力十分驚人。"}, {"id": 18, "file": "1151216投中姬朧月_04.png", "original": "PXL_20261216_041738582.jpg", "name": "姬朧月", "label": "姬朧月_04", "category": "石蓮／厚葉草", "desc": "風車草屬迷你蓮座多肉，紅褐至紫銅色的厚葉緊密排列，陽光越強色澤越艷麗。極易分支成叢生老樁，繁殖力十分驚人。"}, {"id": 19, "file": "1151216投中巧克力兔耳.png", "original": "PXL_20261216_041713613.jpg", "name": "巧克力兔耳", "label": "巧克力兔耳", "category": "伽藍菜／兔耳", "desc": "伽藍菜屬絨毛品種，整株密布深棕色天鵝絨般細毛，葉緣呈深巧克力色。造型小巧毛絨可愛，澆水時避開葉片以防黑腐。"}, {"id": 20, "file": "1151216投中愛之蔓.png", "original": "PXL_20261216_041752169.jpg", "name": "愛之蔓", "label": "愛之蔓", "category": "蔓性／仙人掌／空鳳", "desc": "蘿藦科球根蔓性多肉，紫紅色細長藤蔓掛滿對生心形葉片，葉面具銀灰大理石斑紋。喜明亮散射光與良好通風，適合懸掛栽培。"}, {"id": 21, "file": "1151216投中捲絹.png", "original": "PXL_20261216_041453236.jpg", "name": "捲絹", "label": "捲絹", "category": "石蓮／厚葉草", "desc": "長生草屬多肉，葉尖佈滿如蜘蛛絲般的白色絨毛，能有效遮陽保水。喜涼爽通風與充足日照，夏季需節制澆水避免悶熱。"}, {"id": 22, "file": "1151216投中星美人_02.png", "original": "PXL_20261216_041551313.jpg", "name": "星美人", "label": "星美人_02", "category": "石蓮／厚葉草", "desc": "厚葉草屬胖葉多肉，卵圓形粉灰白葉片圓滾飽滿如糖果，表面有厚實白粉。極耐旱忌多水，缺水時葉片微皺再一次澆透即可。"}, {"id": 23, "file": "1151216投中月兔耳_02.png", "original": "PXL_20261216_041547326.jpg", "name": "月兔耳", "label": "月兔耳_02", "category": "伽藍菜／兔耳", "desc": "伽藍菜屬絨毛多肉，長條形灰綠葉片覆滿細軟白毛，葉緣點綴深褐色斑點宛如兔耳。喜溫暖通風與明亮光照，忌葉面長期積水。"}, {"id": 24, "file": "1151216投中朧月_01.png", "original": "PXL_20261216_041455569.jpg", "name": "朧月", "label": "朧月_01", "category": "石蓮／厚葉草", "desc": "風車草屬經典多肉，灰紫色厚實蓮座帶有白粉，極度耐旱好養。全日照下葉色呈粉紫紅，是校園入門與葉孵繁殖的首選。"}, {"id": 25, "file": "1151216投中朧月_02.png", "original": "PXL_20261216_041557072.jpg", "name": "朧月", "label": "朧月_02", "category": "石蓮／厚葉草", "desc": "風車草屬經典多肉，灰紫色厚實蓮座帶有白粉，極度耐旱好養。全日照下葉色呈粉紫紅，是校園入門與葉孵繁殖的首選。"}, {"id": 26, "file": "1151216投中朧月_03.png", "original": "PXL_20261216_041740592.jpg", "name": "朧月", "label": "朧月_03", "category": "石蓮／厚葉草", "desc": "風車草屬經典多肉，灰紫色厚實蓮座帶有白粉，極度耐旱好養。全日照下葉色呈粉紫紅，是校園入門與葉孵繁殖的首選。"}, {"id": 27, "file": "1151216投中朧月與加州夕陽.png", "original": "PXL_20261216_041601627.jpg", "name": "朧月與加州夕陽", "label": "朧月與加州夕陽", "category": "組合盆栽", "desc": "左盆為耐旱好養的灰紫粉朧月，右盆為葉片漸層金紅的加州夕陽，雙盆並置展現風車草屬與石蓮花屬不同的色彩魅力。"}, {"id": 28, "file": "1151216投中柱狀仙人掌.png", "original": "PXL_20261216_041807430.jpg", "name": "柱狀仙人掌", "label": "柱狀仙人掌", "category": "蔓性／仙人掌／空鳳", "desc": "仙人掌科直立型品種，翠綠柱狀莖身佈滿白色軟刺，造型挺拔可愛。極度耐旱喜全日照，使用高比例顆粒土且少水即可健康長大。"}, {"id": 29, "file": "1151216投中桃之卵.png", "original": "PXL_20261216_041627502.jpg", "name": "桃之卵", "label": "桃之卵", "category": "石蓮／厚葉草", "desc": "厚葉草屬人氣品種，粉紫紅色的圓滾胖葉如粉嫩水蜜桃，表面帶白粉。生長速度較慢，需嚴格控水並保持全日照以維持圓潤身形。"}, {"id": 30, "file": "1151216投中桃之卵與黑兔耳.png", "original": "PXL_20261216_041619611.jpg", "name": "桃之卵與黑兔耳", "label": "桃之卵與黑兔耳", "category": "組合盆栽", "desc": "左盆為圓滾粉紫如糖果般的桃之卵，右盆為絨毛長葉帶黑斑的黑兔耳，一光滑一毛絨的雙盆組合，趣味十足。"}, {"id": 31, "file": "1151216投中毛姬星美人.png", "original": "PXL_20261216_041821217.jpg", "name": "毛姬星美人", "label": "毛姬星美人", "category": "景天／青鎖龍", "desc": "景天科小型多肉，圓潤小巧的肉質葉片覆滿細密白色絨毛，陽光下葉端轉紅。喜通風乾燥與充足日照，忌長期淋雨積水。"}, {"id": 32, "file": "1151216投中火祭.png", "original": "PXL_20261216_041725997.jpg", "name": "火祭", "label": "火祭", "category": "景天／青鎖龍", "desc": "青鎖龍屬多肉，對生尖葉如熊熊火焰般層層向上，全日照下會從綠轉為鮮豔火紅。生長快速易爆盆，適合當作組盆點綴。"}, {"id": 33, "file": "1151216投中玉蝶_01.png", "original": "PXL_20261216_041626241.jpg", "name": "玉蝶", "label": "玉蝶_01", "category": "石蓮／厚葉草", "desc": "石蓮花屬傳統經典品種，翠綠寬大的勺狀葉片如蝴蝶展翅，易從底部冒出側芽群生。喜明亮光線與透氣顆粒土，忌高溫悶濕。"}, {"id": 34, "file": "1151216投中玉蝶_02.png", "original": "PXL_20261216_041710579.jpg", "name": "玉蝶", "label": "玉蝶_02", "category": "石蓮／厚葉草", "desc": "石蓮花屬傳統經典品種，翠綠寬大的勺狀葉片如蝴蝶展翅，易從底部冒出側芽群生。喜明亮光線與透氣顆粒土，忌高溫悶濕。"}, {"id": 35, "file": "1151216投中白牡丹_01.png", "original": "PXL_20261216_041502710.jpg", "name": "白牡丹", "label": "白牡丹_01", "category": "石蓮／厚葉草", "desc": "風車草與石蓮花交配品種，粉嫩厚實的勺狀葉片帶淡紫光澤，極易群生與葉孵。喜通風日照，台灣平地四季皆可輕鬆養護。"}, {"id": 36, "file": "1151216投中白牡丹_02.png", "original": "PXL_20261216_041530586.jpg", "name": "白牡丹", "label": "白牡丹_02", "category": "石蓮／厚葉草", "desc": "風車草與石蓮花交配品種，粉嫩厚實的勺狀葉片帶淡紫光澤，極易群生與葉孵。喜通風日照，台灣平地四季皆可輕鬆養護。"}, {"id": 37, "file": "1151216投中白牡丹_04.png", "original": "PXL_20261216_041717989.jpg", "name": "白牡丹", "label": "白牡丹_04", "category": "石蓮／厚葉草", "desc": "風車草與石蓮花交配品種，粉嫩厚實的勺狀葉片帶淡紫光澤，極易群生與葉孵。喜通風日照，台灣平地四季皆可輕鬆養護。"}, {"id": 38, "file": "1151216投中白牡丹_05.png", "original": "PXL_20261216_041736093.jpg", "name": "白牡丹", "label": "白牡丹_05", "category": "石蓮／厚葉草", "desc": "風車草與石蓮花交配品種，粉嫩厚實的勺狀葉片帶淡紫光澤，極易群生與葉孵。喜通風日照，台灣平地四季皆可輕鬆養護。"}, {"id": 39, "file": "1151216投中白牡丹與唐印.png", "original": "PXL_20261216_041813183.jpg", "name": "白牡丹與唐印", "label": "白牡丹與唐印", "category": "組合盆栽", "desc": "白圓盆內種植粉嫩藍白的蓮座白牡丹，後方搭配大扇形紅邊唐印，高低錯落的雙植栽配置讓整體盆景更具立體層次。"}, {"id": 40, "file": "1151216投中百萬心.png", "original": "PXL_20261216_041504485.jpg", "name": "百萬心", "label": "百萬心", "category": "蔓性／仙人掌／空鳳", "desc": "蘿藦科蔓性多肉，細長莖條上對生著飽滿心形小葉，像一串串綠色愛心。喜明亮散射光與適度濕氣，適合垂吊欣賞。"}, {"id": 41, "file": "1151216投中秋麗_01.png", "original": "PXL_20261216_041512018.jpg", "name": "秋麗", "label": "秋麗_01", "category": "石蓮／厚葉草", "desc": "厚葉草屬強健多肉，葉片肥厚帶粉白，日照充足時葉緣轉為粉橘紅。生長迅速易成老樁，對新手相當友善且耐旱。"}, {"id": 42, "file": "1151216投中秋麗_02.png", "original": "PXL_20261216_041521636.jpg", "name": "秋麗", "label": "秋麗_02", "category": "石蓮／厚葉草", "desc": "厚葉草屬強健多肉，葉片肥厚帶粉白，日照充足時葉緣轉為粉橘紅。生長迅速易成老樁，對新手相當友善且耐旱。"}, {"id": 43, "file": "1151216投中秋麗_03.png", "original": "PXL_20261216_041705979.jpg", "name": "秋麗", "label": "秋麗_03", "category": "石蓮／厚葉草", "desc": "厚葉草屬強健多肉，葉片肥厚帶粉白，日照充足時葉緣轉為粉橘紅。生長迅速易成老樁，對新手相當友善且耐旱。"}, {"id": 44, "file": "1151216投中秋麗_04.png", "original": "PXL_20261216_041759256.jpg", "name": "秋麗", "label": "秋麗_04", "category": "石蓮／厚葉草", "desc": "厚葉草屬強健多肉，葉片肥厚帶粉白，日照充足時葉緣轉為粉橘紅。生長迅速易成老樁，對新手相當友善且耐旱。"}, {"id": 45, "file": "1151216投中空氣鳳梨.png", "original": "PXL_20261216_041824225.jpg", "name": "空氣鳳梨", "label": "空氣鳳梨", "category": "蔓性／仙人掌／空鳳", "desc": "鳳梨科附生植物，不需要土壤即可生長，銀白色鱗片細長葉片能直接從空氣中吸收水分與養分。每週噴水或浸泡一次並吹乾即可。"}, {"id": 46, "file": "1151216投中紅化妝與多肉組合.png", "original": "PXL_20261216_041516624.jpg", "name": "紅化妝與多肉組合", "label": "紅化妝與多肉組合", "category": "組合盆栽", "desc": "中央為紅邊鮮明的紅化妝等石蓮花屬多肉，周圍搭配多盆不同葉色與型態的景天科品種，呈現豐富層次感與對比美學。"}, {"id": 47, "file": "1151216投中紅稚兒_02.png", "original": "PXL_20261216_041541536.jpg", "name": "紅稚兒", "label": "紅稚兒_02", "category": "景天／青鎖龍", "desc": "景天科對生多肉，圓潤平展的綠葉在強光與低溫下會轉為鮮紅褐色，層疊生長如紅提燈。適合露養並定期修剪促進分枝。"}, {"id": 48, "file": "1151216投中紅稚兒_03.png", "original": "PXL_20261216_041754066.jpg", "name": "紅稚兒", "label": "紅稚兒_03", "category": "景天／青鎖龍", "desc": "景天科對生多肉，圓潤平展的綠葉在強光與低溫下會轉為鮮紅褐色，層疊生長如紅提燈。適合露養並定期修剪促進分枝。"}, {"id": 49, "file": "1151216投中紅邊石蓮.png", "original": "PXL_20261216_041609402.jpg", "name": "紅邊石蓮", "label": "紅邊石蓮", "category": "石蓮／厚葉草", "desc": "石蓮花屬多肉，深綠光滑的肥厚蓮座葉緣帶暗紅邊線，葉片堅挺有光澤。適應力強且耐半陰，需留意介質排水避免爛根。"}, {"id": 50, "file": "1151216投中紫珍珠_01.png", "original": "PXL_20261216_041524582.jpg", "name": "紫珍珠", "label": "紫珍珠_01", "category": "石蓮／厚葉草", "desc": "石蓮花屬典雅品種，粉紫紅色的薄厚葉片層層包覆，表面帶淡淡白粉。日照充足能維持夢幻紫調，忌長期潮濕悶熱。"}, {"id": 51, "file": "1151216投中紫珍珠_02.png", "original": "PXL_20261216_041632645.jpg", "name": "紫珍珠", "label": "紫珍珠_02", "category": "石蓮／厚葉草", "desc": "石蓮花屬典雅品種，粉紫紅色的薄厚葉片層層包覆，表面帶淡淡白粉。日照充足能維持夢幻紫調，忌長期潮濕悶熱。"}, {"id": 52, "file": "1151216投中花月夜.png", "original": "PXL_20261216_041519679.jpg", "name": "花月夜", "label": "花月夜", "category": "石蓮／厚葉草", "desc": "石蓮花屬代表品種，藍綠色匙形厚葉外緣鑲著一圈豔麗紅邊，型態如綻放的蓮花。喜全日照與涼爽通風，溫差大時更顯紅潤。"}, {"id": 53, "file": "1151216投中藍石蓮_02.png", "original": "PXL_20261216_041534924.jpg", "name": "藍石蓮", "label": "藍石蓮_02", "category": "石蓮／厚葉草", "desc": "石蓮花屬大型品種，藍灰色的寬厚葉片覆滿白色果粉，層層包覆極具氣勢。日常澆水需沿盆邊澆灌，避免沖掉葉面天然白粉。"}, {"id": 54, "file": "1151216投中藍石蓮_03.png", "original": "PXL_20261216_041542850.jpg", "name": "藍石蓮", "label": "藍石蓮_03", "category": "石蓮／厚葉草", "desc": "石蓮花屬大型品種，藍灰色的寬厚葉片覆滿白色果粉，層層包覆極具氣勢。日常澆水需沿盆邊澆灌，避免沖掉葉面天然白粉。"}, {"id": 55, "file": "1151216投中藍石蓮與加州夕陽_01.png", "original": "PXL_20261216_041602913.jpg", "name": "藍石蓮與加州夕陽", "label": "藍石蓮與加州夕陽_01", "category": "組合盆栽", "desc": "左盆為覆滿白粉的藍灰色藍石蓮，右盆為陽光下閃耀金橘紅的加州夕陽，冷暖色調雙盆並列，視覺對比格外搶眼。"}, {"id": 56, "file": "1151216投中虎紋伽藍菜_01.png", "original": "PXL_20261216_041708238.jpg", "name": "虎紋伽藍菜", "label": "虎紋伽藍菜_01", "category": "伽藍菜／兔耳", "desc": "伽藍菜屬觀葉多肉，又名掌上珠，寬卵形葉片佈滿紫褐色斑馬狀虎紋，極具野性美感。喜溫暖明亮處，不耐低溫寒流。"}, {"id": 57, "file": "1151216投中虎紋伽藍菜_02.png", "original": "PXL_20261216_041731184.jpg", "name": "虎紋伽藍菜", "label": "虎紋伽藍菜_02", "category": "伽藍菜／兔耳", "desc": "伽藍菜屬觀葉多肉，又名掌上珠，寬卵形葉片佈滿紫褐色斑馬狀虎紋，極具野性美感。喜溫暖明亮處，不耐低溫寒流。"}, {"id": 58, "file": "1151216投中銀之太鼓.png", "original": "PXL_20261216_041459150.jpg", "name": "銀之太鼓", "label": "銀之太鼓", "category": "景天／青鎖龍", "desc": "天錦章屬多肉，對生三角形厚葉表面覆蓋細緻白粉與微絨感，造型奇特可愛。生長緩慢，適合疏水透氣介質與明亮散射光。"}, {"id": 59, "file": "1151216投中銀明色.png", "original": "PXL_20261216_041728824.jpg", "name": "銀明色", "label": "銀明色", "category": "石蓮／厚葉草", "desc": "石蓮花屬多肉，灰綠厚實的尖葉呈放射狀蓮座排列，葉尖微紅帶自然光澤。耐旱性佳且適應力強，適合顆粒比例高的介質。"}, {"id": 60, "file": "1151216投中銘月_01.png", "original": "PXL_20261216_041500809.jpg", "name": "銘月", "label": "銘月_01", "category": "景天／青鎖龍", "desc": "景天屬常見品種，黃綠色細長尖葉排列如星芒，在充足日照與低溫下會轉為耀眼金黃色。耐旱性佳，適合陽台全日照栽培。"}, {"id": 61, "file": "1151216投中銘月_02.png", "original": "PXL_20261216_041641675.jpg", "name": "銘月", "label": "銘月_02", "category": "景天／青鎖龍", "desc": "景天屬常見品種，黃綠色細長尖葉排列如星芒，在充足日照與低溫下會轉為耀眼金黃色。耐旱性佳，適合陽台全日照栽培。"}, {"id": 62, "file": "1151216投中銘月_03.png", "original": "PXL_20261216_041757153.jpg", "name": "銘月", "label": "銘月_03", "category": "景天／青鎖龍", "desc": "景天屬常見品種，黃綠色細長尖葉排列如星芒，在充足日照與低溫下會轉為耀眼金黃色。耐旱性佳，適合陽台全日照栽培。"}, {"id": 63, "file": "1151216投中黃麗.png", "original": "PXL_20261216_041702277.jpg", "name": "黃麗", "label": "黃麗", "category": "景天／青鎖龍", "desc": "景天屬厚葉多肉，黃綠色光滑肥厚葉片在充足陽光下呈金黃帶紅尖，非常亮眼。強健好養，極易透過砍頭與葉孵大量繁殖。"}, {"id": 64, "file": "1151216投中黑兔耳_01.png", "original": "PXL_20261216_041617841.jpg", "name": "黑兔耳", "label": "黑兔耳_01", "category": "伽藍菜／兔耳", "desc": "伽藍菜屬兔耳系列，絨毛厚葉邊緣具有深黑褐色鋸齒斑點，質感毛茸茸十分療癒。喜通風乾燥與充足日照，夏季須適度遮陰。"}, {"id": 65, "file": "1151216投中黑兔耳_02.png", "original": "PXL_20261216_041639025.jpg", "name": "黑兔耳", "label": "黑兔耳_02", "category": "伽藍菜／兔耳", "desc": "伽藍菜屬兔耳系列，絨毛厚葉邊緣具有深黑褐色鋸齒斑點，質感毛茸茸十分療癒。喜通風乾燥與充足日照，夏季須適度遮陰。"}, {"id": 66, "file": "1151216投中黑兔耳_03.png", "original": "PXL_20261216_041645421.jpg", "name": "黑兔耳", "label": "黑兔耳_03", "category": "伽藍菜／兔耳", "desc": "伽藍菜屬兔耳系列，絨毛厚葉邊緣具有深黑褐色鋸齒斑點，質感毛茸茸十分療癒。喜通風乾燥與充足日照，夏季須適度遮陰。"}];
+    const IMG_VER = 'v=20261217';
     const categories = ['全部', '石蓮／厚葉草', '伽藍菜／兔耳', '景天／青鎖龍', '蔓性／仙人掌／空鳳', '組合盆栽'];
     let activeCat = '全部';
     let filtered = [...ITEMS];
@@ -492,17 +609,33 @@
     const lbFsBtn = document.getElementById('lbFsBtn');
     const lbOrigBtn = document.getElementById('lbOrigBtn');
 
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      };
+    });
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ 已複製';
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
+    }
+
     function imgSrc(file) {
-      return '修正1/' + encodeURIComponent(file);
+      return '修正1/' + encodeURIComponent(file) + '?' + IMG_VER;
     }
     function origSrc(file) {
-      return '原始照片/' + encodeURIComponent(file);
+      return '原始照片/' + encodeURIComponent(file) + '?' + IMG_VER;
     }
 
     function stopSpeak() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       activeSpeakKey = null;
       document.querySelectorAll('.speak-btn').forEach(b => {
         b.classList.remove('speaking');
@@ -669,13 +802,9 @@
 
     function startAutoPlay() {
       if (!filtered.length) return;
-      if (!lightbox.classList.contains('open')) {
-        openLightbox(0);
-      }
+      if (!lightbox.classList.contains('open')) openLightbox(0);
       stopAutoPlay(false);
-      autoTimer = setInterval(() => {
-        stepLightbox(1);
-      }, 3500);
+      autoTimer = setInterval(() => stepLightbox(1), 3500);
       autoPlayBtn.classList.add('active');
       autoPlayBtn.textContent = '⏸ 暫停播放';
       lbAutoBtn.textContent = '⏸ 暫停播放';
@@ -683,29 +812,20 @@
     }
 
     function stopAutoPlay(updateText = true) {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-      }
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
       autoPlayBtn.classList.remove('active');
       autoPlayBtn.textContent = '▶ 自動播放';
       lbAutoBtn.textContent = '▶ 自動播放';
-      if (updateText) {
-        autoStatus.textContent = '點擊照片可放大檢視・支援語音朗讀、自動輪播與原圖對照';
-      }
+      if (updateText) autoStatus.textContent = '點擊照片可放大檢視・支援語音朗讀、自動輪播與原圖對照';
     }
 
     function toggleAutoPlay() {
-      if (autoTimer) stopAutoPlay();
-      else startAutoPlay();
+      if (autoTimer) stopAutoPlay(); else startAutoPlay();
     }
 
     function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
     }
 
     document.addEventListener('fullscreenchange', () => {
@@ -731,11 +851,7 @@
       };
     });
 
-    lbOrigBtn.onclick = () => {
-      showOriginal = !showOriginal;
-      updateLightboxMedia();
-    };
-
+    lbOrigBtn.onclick = () => { showOriginal = !showOriginal; updateLightboxMedia(); };
     autoPlayBtn.onclick = toggleAutoPlay;
     lbAutoBtn.onclick = toggleAutoPlay;
     fullscreenBtn.onclick = toggleFullscreen;
@@ -751,11 +867,138 @@
       if (e.key === 'ArrowLeft') stepLightbox(-1);
       if (e.key === 'ArrowRight') stepLightbox(1);
     });
-
     searchInput.addEventListener('input', applyFilter);
 
     renderFilters();
     renderGallery();
+
+    // ========== Web Audio 水晶音樂合成器 ==========
+    const TRACKS = [
+      { title: '晨露多肉・C大調八音盒', mood: '輕柔清澈', tempo: 430, notes: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 698.46, 880.00, 1046.50, 880.00, 698.46, 523.25, 659.25, 783.99, 659.25] },
+      { title: '陽光溫室・G大調圓舞曲', mood: '溫暖明亮', tempo: 390, notes: [392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 440.00, 523.25, 659.25, 880.00, 783.99, 659.25, 587.33, 739.99, 880.00, 783.99] },
+      { title: '微風葉語・F大調舒眠曲', mood: '寧靜放鬆', tempo: 480, notes: [349.23, 440.00, 523.25, 698.46, 659.25, 523.25, 466.16, 587.33, 698.46, 880.00, 698.46, 587.33, 523.25, 659.25, 587.33, 440.00] },
+      { title: '星夜花園・A小調水晶夢', mood: '夢幻深邃', tempo: 460, notes: [440.00, 523.25, 659.25, 880.00, 783.99, 659.25, 392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 349.23, 440.00, 523.25, 659.25] },
+      { title: '森之呼吸・東方五聲音階', mood: '禪意自然', tempo: 500, notes: [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 880.00, 783.99, 659.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 523.25] }
+    ];
+
+    let audioCtx = null;
+    let masterGain = null;
+    let trackIdx = 0;
+    let noteStep = 0;
+    let musicTimer = null;
+    let isMusicPlaying = false;
+    let isMuted = false;
+
+    const mPlayBtn = document.getElementById('mPlayBtn');
+    const mMuteBtn = document.getElementById('mMuteBtn');
+    const mNextBtn = document.getElementById('mNextBtn');
+    const mVol = document.getElementById('mVol');
+    const musicNow = document.getElementById('musicNow');
+    const trackList = document.getElementById('trackList');
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = isMuted ? 0 : (mVol.value / 100) * 0.28;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playCrystalNote(freq) {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const g2 = audioCtx.createGain();
+      g2.gain.setValueAtTime(0.18, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.45, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+
+      osc.connect(gain);
+      osc2.connect(g2);
+      g2.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 1.5);
+      osc2.stop(now + 1.5);
+    }
+
+    function renderTracks() {
+      trackList.innerHTML = '';
+      TRACKS.forEach((t, i) => {
+        const div = document.createElement('div');
+        div.className = 'track-item' + (i === trackIdx && isMusicPlaying ? ' playing' : '');
+        div.innerHTML = `
+          <div>
+            <strong>${i + 1}. ${t.title}</strong>
+            <span class="tag" style="margin-left:0.5rem">${t.mood}</span>
+          </div>
+          <span style="font-size:0.85rem;color:var(--muted)">${i === trackIdx && isMusicPlaying ? '♪ 播放中' : '點擊播放'}</span>
+        `;
+        div.onclick = () => {
+          trackIdx = i;
+          noteStep = 0;
+          startMusic();
+        };
+        trackList.appendChild(div);
+      });
+    }
+
+    function startMusic() {
+      initAudio();
+      stopMusic(false);
+      isMusicPlaying = true;
+      const t = TRACKS[trackIdx];
+      mPlayBtn.textContent = '⏸ 暫停';
+      musicNow.textContent = `正在播放：${t.title}（${t.mood}）`;
+      playCrystalNote(t.notes[noteStep % t.notes.length]);
+      noteStep++;
+      musicTimer = setInterval(() => {
+        const cur = TRACKS[trackIdx];
+        playCrystalNote(cur.notes[noteStep % cur.notes.length]);
+        noteStep++;
+      }, t.tempo);
+      renderTracks();
+    }
+
+    function stopMusic(updateUi = true) {
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      isMusicPlaying = false;
+      if (updateUi) {
+        mPlayBtn.textContent = '▶ 播放';
+        musicNow.textContent = `已暫停：${TRACKS[trackIdx].title}`;
+        renderTracks();
+      }
+    }
+
+    mPlayBtn.onclick = () => { if (isMusicPlaying) stopMusic(); else startMusic(); };
+    mNextBtn.onclick = () => { trackIdx = (trackIdx + 1) % TRACKS.length; noteStep = 0; startMusic(); };
+    mMuteBtn.onclick = () => {
+      isMuted = !isMuted;
+      if (masterGain && audioCtx) masterGain.gain.setValueAtTime(isMuted ? 0 : (mVol.value / 100) * 0.28, audioCtx.currentTime);
+      mMuteBtn.classList.toggle('active', isMuted);
+      mMuteBtn.textContent = isMuted ? '🔇 已靜音' : '🔊 靜音切換';
+    };
+    mVol.oninput = () => {
+      if (masterGain && audioCtx && !isMuted) {
+        masterGain.gain.setValueAtTime((mVol.value / 100) * 0.28, audioCtx.currentTime);
+      }
+    };
+
+    renderTracks();
   </script>
 </body>
 </html>
